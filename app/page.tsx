@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { MarketTickerStrip } from "@/components/layout/MarketTickerStrip";
 import { binanceFetch } from "@/lib/binance/client";
 import { SUPPORTED_SYMBOLS, formatSymbol } from "@/lib/binance/symbols";
 import { formatPrice, formatPercent, priceClass } from "@/lib/utils";
@@ -33,8 +32,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <MarketTickerStrip />
-
       {/* Hero */}
       <section className="mx-auto max-w-screen-xl px-4 py-20 text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-surface px-4 py-1.5 text-xs text-muted-foreground mb-8">
