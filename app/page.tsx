@@ -1,115 +1,469 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { binanceFetch } from "@/lib/binance/client";
-import { SUPPORTED_SYMBOLS, formatSymbol } from "@/lib/binance/symbols";
-import { formatPrice, formatPercent, priceClass } from "@/lib/utils";
-import type { BinanceTicker, MarketPair } from "@/types/market";
-import { cn } from "@/lib/utils";
+"use client";
 
-export default async function HomePage() {
-  let topPairs: MarketPair[] = [];
-  try {
-    const symbolsParam = encodeURIComponent(JSON.stringify([...SUPPORTED_SYMBOLS]));
-    const tickers = await binanceFetch<BinanceTicker[]>(
-      `/api/v3/ticker/24hr?symbols=${symbolsParam}`,
-      { next: { revalidate: 30 } }
-    );
-    topPairs = tickers
-      .map((t) => ({
-        symbol: t.symbol,
-        lastPrice: t.lastPrice,
-        priceChangePercent: t.priceChangePercent,
-        highPrice: t.highPrice,
-        lowPrice: t.lowPrice,
-        volume: t.volume,
-        quoteVolume: t.quoteVolume,
-      }))
-      .sort((a, b) => parseFloat(b.quoteVolume) - parseFloat(a.quoteVolume))
-      .slice(0, 4);
-  } catch {
-    // fall back to empty state
-  }
+import { useState } from "react";
+// import Header from "@/components/layout/Header";
+// import Footer from "@/components/layout/Footer";
+import Link from "next/link";
+import { ChevronRight, Plus, Minus } from "lucide-react";
+
+// Crypto data
+const cryptoData = [
+  { symbol: "BTC", name: "BTC", pair: "USDT", price: "68976.09", change: "+7.28%", icon: "https://ext.same-assets.com/3195249120/1455982742.png" },
+  { symbol: "ETH", name: "ETH", pair: "USDT", price: "2067.76", change: "+11.61%", icon: "https://ext.same-assets.com/3195249120/2166818034.png" },
+  { symbol: "LTC", name: "LTC", pair: "USDT", price: "58.15", change: "+12.5%", icon: "https://ext.same-assets.com/3195249120/1097639985.png" },
+  { symbol: "BCH", name: "BCH", pair: "USDT", price: "514.9", change: "+7.61%", icon: "https://ext.same-assets.com/3195249120/129868992.png" },
+  { symbol: "TRX", name: "TRX", pair: "USDT", price: "0.2852", change: "+1.06%", icon: "https://ext.same-assets.com/3195249120/1909767191.png" },
+];
+
+const announcements = [
+  { title: "Official Announcement | Fynor Unboxing Challenge Blind Box Challenge Officially Launched", date: "2026-02-15 21:34" },
+  { title: "Fynor Invite Friends to Recharge and Earn Rebates Announcement (Enjoy 5% Rebate for Inviting)", date: "2026-01-24 18:59" },
+  { title: "Fynor Direct Referral Member Recharge Lottery Event Announcement", date: "2026-01-21 19:11" },
+];
+
+const features = [
+  { title: "Spot Trading", desc: "Provides more than 200 spot trading pairs", icon: "swap" },
+  { title: "Contract trading", desc: "Provide loan transactions to amplify players' profits", icon: "contract" },
+  { title: "Register and download", desc: (<>
+      FYNOR has a security team composed of the world's<br />
+      top experts to provide bank-grade secure storage and<br />
+      protection of your assets.
+    </>), icon: "security" },
+  { title: "Buy and sell", desc: (
+  <>
+    Through the FYNOR platform, use legal currency to<br />
+    purchase digital assets, or sell digital assets into legal<br />
+    currency.
+  </>
+), icon: "trade" },
+  { title: "Account security", desc: (
+  <>
+    Personalized access mechanism, restricting access to<br /> personal account devices and addresses,
+    ensuring<br /> user login security.
+  </>
+), icon: "shield" },
+  { title: "User Center", desc: (
+  <>
+    The basic introduction and advantages of FYNOR<br />
+    products can be viewed in the user center.
+  </>), icon: "user" },
+];
+
+const faqs = [
+  { question: "How to buy digital currency?", answer: "To purchase digital assets through the FYNOR platform, first convert fiat currency into USDT and then purchase the corresponding digital currency. The FYNOR trading area includes three major transactions: quick area C2C trading (self-selected area) and bulk trading." },
+  { question: "How to complete personal identity authentication?", answer: "Before conducting transactions, three personal information settings are required: KYC verification, binding mobile phone number and email address to complete identity verification." },
+  { question: "How to reset password?", answer: "If you forget your password or make a login error during the transaction, you can reset your account password by binding your mobile phone number and email." },
+  { question: "How to download FYNOR?", answer: "Open the FYNOR official website, click the download icon, and scan the QR code that appears with your mobile phone. It supports download methods such as web, Apple Store, Google Store, and APK." },
+];
+
+export default function Home() {
+  const [activeTab, setActiveTab] = useState("hot");
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const FeatureIcon = ({ type }: { type: string }) => {
+    switch (type) {
+      case "swap":
+        return (
+          <div className="flex items-center justify-center">
+  <img
+    src="https://www.fynor.com/home/static/img/7e15d7fdf8aacbbe071853d69d9198f1.png"
+    alt="icon"
+    className="w-24 h-24 object-contain mx-auto"
+  />
+</div>
+        );
+      case "contract":
+        return (
+          <div className="flex items-center justify-center">
+  <img
+    src="https://www.fynor.com/home/static/img/54203c924c0c07b76ac1809b582f4176.png"
+    alt="icon"
+    className="w-24 h-24 object-contain mx-auto"
+  />
+</div>
+        );
+      case "security":
+        return (
+          <div className="flex items-center justify-center">
+  <img
+    src="https://www.fynor.com/home/static/img/4b009af9fb5a0c56e1513f085fbfa9b3.png"
+    alt="icon"
+    className="w-24 h-24 object-contain mx-auto"
+  />
+</div>
+        );
+      case "trade":
+        return (
+          <div className="flex items-center justify-center">
+  <img
+    src="https://www.fynor.com/home/static/img/92eb7354280fc28ab4d62687e477cbb2.png"
+    alt="icon"
+    className="w-24 h-24 object-contain mx-auto"
+  />
+</div>
+        );
+      case "shield":
+        return (
+          <div className="flex items-center justify-center">
+  <img
+    src="https://www.fynor.com/home/static/img/4240df2edadfb057bf1415cde413e685.png"
+    alt="icon"
+    className="w-24 h-24 object-contain mx-auto"
+  />
+</div>
+        );
+      case "user":
+        return (
+          <div className="flex items-center justify-center">
+  <img
+    src="https://www.fynor.com/home/static/img/d666d4e4e5f90832a91939183471595b.png"
+    alt="icon"
+    className="w-24 h-24 object-contain mx-auto"
+  />
+</div>
+        );
+    }
+  };
 
   return (
-    <>
-      {/* Hero */}
-      <section className="mx-auto max-w-screen-xl px-4 py-20 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-surface px-4 py-1.5 text-xs text-muted-foreground mb-8">
-          <span className="size-1.5 rounded-full bg-brand-success" />
-          Live market data via Binance
-        </div>
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 max-w-3xl mx-auto">
-          Trade crypto with{" "}
-          <span className="text-brand-yellow">real-time</span> market data
-        </h1>
-        <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-10">
-          Access live order books, streaming prices, and a fully functional
-          trading interface — powered by Binance WebSocket streams.
-        </p>
-        <div className="flex items-center justify-center gap-4">
-          <Button size="lg" className="bg-brand-yellow text-brand-dark hover:bg-brand-yellow/90 font-semibold" asChild>
-            <Link href="/market">Explore Markets</Link>
-          </Button>
-          <Button size="lg" variant="outline" asChild>
-            <Link href="/register">Create Account</Link>
-          </Button>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#050506]">
+      {/* <Header /> */}
 
-      {/* Top pairs */}
-      {topPairs.length > 0 && (
-        <section className="mx-auto max-w-screen-xl px-4 pb-16">
-          <h2 className="text-lg font-semibold mb-4">Top Markets</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {topPairs.map((pair) => (
-              <Link
-                key={pair.symbol}
-                href={`/trade/${pair.symbol}`}
-                className="rounded-xl border border-brand-border bg-brand-surface p-4 hover:border-primary/40 transition-colors"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-semibold text-sm">{formatSymbol(pair.symbol)}</span>
-                  <span className={cn("text-xs font-medium", priceClass(pair.priceChangePercent))}>
-                    {formatPercent(pair.priceChangePercent)}
-                  </span>
-                </div>
-                <p className="text-xl font-bold">${formatPrice(pair.lastPrice)}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Features */}
-      <section className="border-t border-brand-border bg-brand-surface/40">
-        <div className="mx-auto max-w-screen-xl px-4 py-16">
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Real-time WebSocket",
-                desc: "Prices stream directly from Binance WebSocket feeds with automatic reconnection and polling fallback.",
-                icon: "⚡",
-              },
-              {
-                title: "Live Order Book",
-                desc: "Full depth-of-market with 100ms updates so you always see the true bid/ask spread.",
-                icon: "📊",
-              },
-              {
-                title: "Secure Auth",
-                desc: "Supabase Auth with email/password and Google OAuth. Sessions managed server-side.",
-                icon: "🔐",
-              },
-            ].map((f) => (
-              <div key={f.title} className="space-y-2">
-                <div className="text-3xl">{f.icon}</div>
-                <h3 className="font-semibold">{f.title}</h3>
-                <p className="text-sm text-muted-foreground">{f.desc}</p>
+      {/* Hero Section */}
+      <section className="py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            {/* Left - Hero Text */}
+            <div className="space-y-8">
+              <div>
+                <h1 className="text-4xl lg:text-5xl font-bold mb-2">
+                  <span className="text-gold-gradient ">The Most</span>
+                </h1>
+                <h1 className="text-4xl lg:text-5xl font-bold mb-4">
+                  <span className="text-gold-gradient ">Trustworthy</span>
+                </h1>
+                <h2 className="text-3xl lg:text-4xl font-bold text-white">
+                  Blockchain digital
+                </h2>
+                <h2 className="text-3xl lg:text-4xl font-bold text-white">
+                  asset
+                </h2>
+                <h2 className="text-3xl lg:text-4xl font-bold text-white">
+                  FYNOR
+                </h2>
               </div>
-            ))}
+
+              {/* Sign Up Form */}
+              <div className="flex gap-3 max-w-md">
+                <input
+                  type="text"
+                  placeholder="Email/Phone"
+                  className="input-dark flex-1"
+                />
+                <Link href="/register" className="btn-gold whitespace-nowrap">
+                  Sign Up
+                </Link>
+              </div>
+
+              {/* Download App */}
+              <div>
+                <p className="text-sm text-text-secondary mb-3">Download App</p>
+                <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="7" height="7" fill="black" />
+                    <rect x="14" y="3" width="7" height="7" fill="black" />
+                    <rect x="3" y="14" width="7" height="7" fill="black" />
+                    <rect x="14" y="14" width="3" height="3" fill="black" />
+                    <rect x="18" y="14" width="3" height="3" fill="black" />
+                    <rect x="14" y="18" width="3" height="3" fill="black" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            {/* Right - Crypto Table */}
+            <div className="bg-background-secondary rounded-2xl p-6">
+              {/* Tabs */}
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex gap-6">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("hot")}
+                    className={`text-sm font-medium transition-colors ${activeTab === "hot" ? "text-accent-gold" : "text-text-secondary hover:text-white"}`}
+                  >
+                    Hot List
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("market")}
+                    className={`text-sm font-medium transition-colors ${activeTab === "market" ? "text-accent-gold" : "text-text-secondary hover:text-white"}`}
+                  >
+                    Market value
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("gainers")}
+                    className={`text-sm font-medium transition-colors ${activeTab === "gainers" ? "text-accent-gold" : "text-text-secondary hover:text-white"}`}
+                  >
+                    Top Gainers
+                  </button>
+                </div>
+                <Link href="#market" className="text-sm text-accent-gold hover:text-accent-gold-light flex items-center gap-1">
+                  View more
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              {/* Crypto List */}
+              <div className="space-y-4">
+                {cryptoData.map((crypto) => (
+                  <div key={crypto.symbol} className="flex items-center justify-between py-2">
+                    <div className="flex items-center gap-3">
+                      <img src={crypto.icon} alt={crypto.symbol} className="w-8 h-8 rounded-full" />
+                      <div>
+                        <span className="font-medium text-white">{crypto.name}</span>
+                        <span className="text-text-muted text-sm"> /{crypto.pair}</span>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-medium text-white">{crypto.price}</div>
+                    </div>
+                    <div className="text-green-500 font-medium">{crypto.change}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
-    </>
+
+      {/* Stats Section */}
+      <section className="py-12">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <div className="grid grid-cols-3 gap-8">
+            <div>
+              <div className="text-3xl lg:text-4xl font-bold text-accent-gold">90+</div>
+              <div className="text-text-secondary mt-1">Countries Covered</div>
+            </div>
+            <div>
+              <div className="text-3xl lg:text-4xl font-bold text-accent-gold">300,000+</div>
+              <div className="text-text-secondary mt-1">Global Investors</div>
+            </div>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-accent-gold rounded-full flex items-center justify-center">
+                <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div className="text-3xl lg:text-4xl font-bold text-accent-gold">50+</div>
+                <div className="text-text-secondary mt-1">Coins</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Announcements Section */}
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <h2 className="text-3xl lg:text-4xl font-bold text-gold-gradient mb-8">Announcements</h2>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* Announcement List */}
+            <div className="bg-background-secondary rounded-xl p-6 space-y-4">
+              {announcements.map((item, idx) => (
+                <div key={item.title + String(idx)} className="py-3 border-b border-border-dark last:border-0">
+                  <h4 className="text-white hover:text-accent-gold transition-colors cursor-pointer line-clamp-1">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm text-text-muted mt-1">{item.date}</p>
+                </div>
+              ))}
+              <Link href="#" className="text-accent-gold text-sm hover:text-accent-gold-light flex items-center gap-1 pt-2">
+                View more
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            {/* Promo Cards */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="bg-gradient-to-br from-background-card to-background-secondary rounded-xl p-6 border border-border-dark">
+                <h4 className="text-white font-medium mb-2">The most reliable</h4>
+                <p className="text-text-secondary text-sm mb-4">digital currency exchange</p>
+                <button type="button" className="text-sm bg-background-secondary px-4 py-2 rounded-lg text-text-secondary hover:text-white transition-colors">
+                  application submission
+                </button>
+              </div>
+              <div className="bg-gradient-to-br from-background-card to-background-secondary rounded-xl p-6 border border-border-dark relative overflow-hidden">
+                <h4 className="text-accent-gold font-medium mb-1">The Invitation</h4>
+                <h3 className="text-white text-xl font-bold">Leaderboard</h3>
+                <p className="text-text-secondary text-sm mt-2">Share the $1,000 USDT Reward!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trade Anytime Section */}
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Phone Mockup */}
+            <div className="relative">
+              <div className="w-64 mx-auto bg-background-card rounded-3xl p-4 border border-border-dark">
+                <div className="bg-background-secondary rounded-2xl p-4 aspect-[9/16] flex flex-col items-center justify-center">
+                  <p className="text-text-secondary text-sm">Welcome to join</p>
+                  <p className="text-white font-bold text-lg">Fynor</p>
+                  <div className="flex gap-4 mt-6">
+                    <button type="button" className="text-sm text-text-secondary hover:text-white">Log in</button>
+                    <button type="button" className="btn-gold text-sm py-1 px-4">Sign up</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Text Content */}
+            <div>
+              <h2 className="text-3xl lg:text-4xl font-bold text-gold-gradient mb-4">
+                Trade anytime, anywhere!
+              </h2>
+              <p className="text-text-secondary mb-8 text-gray-400">
+                Download the app, and all transactions are at your fingertips
+              </p>
+              <div className="flex items-center gap-4">
+                <button type="button" className="flex items-center gap-2 hover:bg-background-card px-4 py-3 rounded-lg transition-colors">
+                  <img src="https://ext.same-assets.com/3195249120/1117821918.png" alt="Android" className="w-6 h-6" />
+                  <span className="text-white">Android APK</span>
+                </button>
+                <div className="w-24 h-24 bg-white rounded-lg p-2">
+                  <div className="w-full h-full bg-[url('data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2010%2010%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E')]" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Description Section */}
+      <section className="py-16">
+  <div className="max-w-7xl mx-auto px-4 lg:px-8">
+    {/* Header */}
+    <div className="flex items-center mb-12">
+      <div className="w-2/3 text-left">
+        <h2 className="text-3xl lg:text-4xl font-bold text-gold-gradient mb-2">
+          Product description
+        </h2>
+        <p className="text-text-secondary text-lg">
+          Start your cryptocurrency journey with FYNOR
+        </p>
+      </div>
+      <div className="w-1/3 flex justify-end">
+        {/* Optional large icon on the side */}
+        {/* <FeatureIcon type="main" className="w-32 h-32 object-contain" /> */}
+      </div>
+    </div>
+
+    {/* Feature grid */}
+    <div className="flex flex-wrap justify-center gap-8 product-list">
+      {features.map((feature) => (
+        <div
+          key={feature.title}
+          className="product-item bg-black-secondary rounded-xl p-[30px] border border-border-dark transition-all cursor-pointer flex flex-col justify-between relative hover:z-20 "
+          style={{
+            width: "565px",
+            height: "195px",
+            boxShadow: "0 0 60px 20px rgba(173,216,230,0.05)", // distant ambient glow
+            transition: "all 0.3s ease",
+          }}
+        >
+          {/* Title + description */}
+          <div className="flex items-start justify-between mb-4 whitespace-wrap">
+            <div className="flex-2/3 pr-4 text-left">
+              <h4 className="text-white font-medium mb-2 text-lg">{feature.title}</h4>
+              <p className="text-text-secondary text-xs text-gray-400">{feature.desc}</p>
+            </div>
+
+            {/* Chevron arrow */}
+            <div className="flex-shrink-0 flex items-center justify-center">
+              <ChevronRight className="w-5 h-5 text-text-muted text-gray-400 transition-colors " />
+            </div>
+          </div>
+
+          {/* Icon */}
+          <div className="absolute right-6 bottom-[25px] w-19 h-19 flex items-center justify-center">
+            <FeatureIcon
+              type={feature.icon}
+              // className="w-full h-full object-contain"
+            />
+          </div>
+
+          {/* Hover effect for glow and pop */}
+          <style jsx>{`
+            .product-item:hover {
+              transform: translateY(-8px) scale(1.03);
+              box-shadow: 0 0 60px 20px rgba(173,216,230,0.30); /* stronger LED glow on hover */
+            }
+          `}</style>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+      {/* FAQ Section */}
+      <section className="py-16 bg-black">
+  <div className="w-full px-[2.2cm]">
+    <h2 className="text-3xl lg:text-5xl font-bold text-gold-gradient text-center mb-12">
+      FAQ
+    </h2>
+
+    <div className="space-y-4">
+      {faqs.map((faq, idx) => (
+  <div key={faq.question} className="border-b border-border-dark">
+    <button
+      type="button"
+      onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+      className="w-full flex items-center justify-between py-4 text-left"
+    >
+      {/* Question text */}
+      <span className="text-white font-medium text-lg lg:text-xl">
+        {faq.question}
+      </span>
+
+      <div className="w-6 h-6 flex items-center justify-center bg-white rounded border border-gray-300">
+        {openFaq === idx ? (
+          <Minus className="w-4 h-4 text-black" />
+        ) : (
+          <Plus className="w-4 h-4 text-black" />
+        )}
+      </div>
+    </button>
+
+    {openFaq === idx && (
+      <div className="pb-4 text-text-secondary text-base lg:text-lg animate-fade-in-up">
+        {faq.answer}
+      </div>
+    )}
+  </div>
+))}
+    </div>
+  </div>
+</section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-background-secondary">
+        <div className="w-full text-center px-4 lg:px-8 overflow-x-auto">
+          <h2 className="text-2xl lg:text-[1.69rem] font-bold text-gold-gradient mb-8 whitespace-nowrap">
+            Register for a chance to receive up to 1,000 USDT in trial funds and a mystery bonus.
+          </h2>
+          <Link href="/register" className="inline-block px-18 py-3 text-md bg-yellow-500 text-white font-semibold rounded-full hover:bg-yellow-400 transition">
+            Sign Up
+          </Link>
+        </div>
+      </section>
+
+      {/* <Footer /> */}
+    </div>
   );
 }
