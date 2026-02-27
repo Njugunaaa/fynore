@@ -1,25 +1,58 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 // import Header from "@/components/layout/Header";
 // import Footer from "@/components/layout/Footer";
 import Link from "next/link";
 import { ChevronRight, Plus, Minus } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Autoplay } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+
+// Add this after your imports
+function useCountUp(target: number, duration = 2000) {
+  const [count, setCount] = useState(0);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const start = performance.now();
+    const animate = (now: number) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(eased * target));
+      if (progress < 1) requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
+  }, [target, duration]);
+
+  return count;
+} 
 
 // Crypto data
 const cryptoData = [
-  { symbol: "BTC", name: "BTC", pair: "USDT", price: "68976.09", change: "+7.28%", icon: "https://ext.same-assets.com/3195249120/1455982742.png" },
-  { symbol: "ETH", name: "ETH", pair: "USDT", price: "2067.76", change: "+11.61%", icon: "https://ext.same-assets.com/3195249120/2166818034.png" },
-  { symbol: "LTC", name: "LTC", pair: "USDT", price: "58.15", change: "+12.5%", icon: "https://ext.same-assets.com/3195249120/1097639985.png" },
-  { symbol: "BCH", name: "BCH", pair: "USDT", price: "514.9", change: "+7.61%", icon: "https://ext.same-assets.com/3195249120/129868992.png" },
-  { symbol: "TRX", name: "TRX", pair: "USDT", price: "0.2852", change: "+1.06%", icon: "https://ext.same-assets.com/3195249120/1909767191.png" },
+  { symbol: "BTC", name: "BTC", pair: "USDT", price: "68976.09", change: "+7.28%", icon: "https://s3.ap-southeast-1.amazonaws.com/tradingonline/BTC.png" },
+  { symbol: "ETH", name: "ETH", pair: "USDT", price: "2067.76", change: "+11.61%", icon: "https://s3.ap-southeast-1.amazonaws.com/tradingonline/ETH.png" },
+  { symbol: "LTC", name: "LTC", pair: "USDT", price: "58.15", change: "+12.5%", icon: "https://s3.ap-southeast-1.amazonaws.com/tradingonline/LTC.png" },
+  { symbol: "BCH", name: "BCH", pair: "USDT", price: "514.9", change: "+7.61%", icon: "https://s3.ap-southeast-1.amazonaws.com/tradingonline/BCH.png" },
+  { symbol: "TRX", name: "TRX", pair: "USDT", price: "0.2852", change: "+1.06%", icon: "https://s3.ap-southeast-1.amazonaws.com/tradingonline/TRX.png" },
 ];
 
 const announcements = [
-  { title: "Official Announcement | Fynor Unboxing Challenge Blind Box Challenge Officially Launched", date: "2026-02-15 21:34" },
+  { title: "📢Official Announcement | Fynor Unboxing Challenge Blind Box Challenge Officially Launched", date: "2026-02-15 21:34" },
   { title: "Fynor Invite Friends to Recharge and Earn Rebates Announcement (Enjoy 5% Rebate for Inviting)", date: "2026-01-24 18:59" },
   { title: "Fynor Direct Referral Member Recharge Lottery Event Announcement", date: "2026-01-21 19:11" },
 ];
+const images = [
+    "https://s3.ap-southeast-1.amazonaws.com/fynor/gomnec17540677437744.png",
+    "https://s3.ap-southeast-1.amazonaws.com/fynor/kyvtzi17540677628283.png",
+    "https://s3.ap-southeast-1.amazonaws.com/fynor/omejtf17540677797072.png",
+    "https://s3.ap-southeast-1.amazonaws.com/fynor/snpvnm17540677955404.png",
+  ];
+  
 
 const features = [
   { title: "Spot Trading", desc: "Provides more than 200 spot trading pairs", icon: "swap" },
@@ -56,9 +89,13 @@ const faqs = [
   { question: "How to download FYNOR?", answer: "Open the FYNOR official website, click the download icon, and scan the QR code that appears with your mobile phone. It supports download methods such as web, Apple Store, Google Store, and APK." },
 ];
 
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState("hot");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const countries = useCountUp(90, 1800);
+  const investors = useCountUp(300000, 2200);
+  const coins = useCountUp(50, 1500);
 
   const FeatureIcon = ({ type }: { type: string }) => {
     switch (type) {
@@ -169,14 +206,11 @@ export default function Home() {
               <div>
                 <p className="text-sm text-text-secondary mb-3">Download App</p>
                 <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
-                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="3" width="7" height="7" fill="black" />
-                    <rect x="14" y="3" width="7" height="7" fill="black" />
-                    <rect x="3" y="14" width="7" height="7" fill="black" />
-                    <rect x="14" y="14" width="3" height="3" fill="black" />
-                    <rect x="18" y="14" width="3" height="3" fill="black" />
-                    <rect x="14" y="18" width="3" height="3" fill="black" />
-                  </svg>
+                  <img
+    src="/qr.png"
+    alt="Phone"
+    className="w-72 sm:w-80 md:w-96 object-contain"
+  />
                 </div>
               </div>
             </div>
@@ -238,107 +272,180 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="grid grid-cols-3 gap-8">
-            <div>
-              <div className="text-3xl lg:text-4xl font-bold text-accent-gold">90+</div>
-              <div className="text-text-secondary mt-1">Countries Covered</div>
-            </div>
-            <div>
-              <div className="text-3xl lg:text-4xl font-bold text-accent-gold">300,000+</div>
-              <div className="text-text-secondary mt-1">Global Investors</div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-accent-gold rounded-full flex items-center justify-center">
-                <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <div className="text-3xl lg:text-4xl font-bold text-accent-gold">50+</div>
-                <div className="text-text-secondary mt-1">Coins</div>
-              </div>
-            </div>
-          </div>
+      {/* Stats Section */}
+<section className="py-12">
+  <div className="max-w-7xl mx-auto px-4 lg:px-8">
+    <div className="grid grid-cols-3 gap-8">
+      <div>
+        <div className="text-3xl lg:text-4xl font-bold text-accent-gold">{countries}+</div>
+        <div className="text-text-secondary mt-1">Countries Covered</div>
+      </div>
+      <div>
+        <div className="text-3xl lg:text-4xl font-bold text-accent-gold">{investors.toLocaleString()}+</div>
+        <div className="text-text-secondary mt-1">Global Investors</div>
+      </div>
+      <div className="flex items-center gap-4">
+        <div className="w-12 h-12 bg-accent-gold rounded-full flex items-center justify-center">
+          <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
         </div>
-      </section>
+        <div>
+          <div className="text-3xl lg:text-4xl font-bold text-accent-gold">{coins}+</div>
+          <div className="text-text-secondary mt-1">Coins</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* Announcements Section */}
       <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gold-gradient mb-8">Announcements</h2>
+      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+        <h2 className="text-3xl lg:text-4xl font-bold text-gold-gradient mb-8">Announcements</h2>
 
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Announcement List */}
-            <div className="bg-background-secondary rounded-xl p-6 space-y-4">
-              {announcements.map((item, idx) => (
-                <div key={item.title + String(idx)} className="py-3 border-b border-border-dark last:border-0">
-                  <h4 className="text-white hover:text-accent-gold transition-colors cursor-pointer line-clamp-1">
-                    {item.title}
-                  </h4>
-                  <p className="text-sm text-text-muted mt-1">{item.date}</p>
-                </div>
-              ))}
-              <Link href="#" className="text-accent-gold text-sm hover:text-accent-gold-light flex items-center gap-1 pt-2">
-                View more
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-            </div>
-
-            {/* Promo Cards */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-gradient-to-br from-background-card to-background-secondary rounded-xl p-6 border border-border-dark">
-                <h4 className="text-white font-medium mb-2">The most reliable</h4>
-                <p className="text-text-secondary text-sm mb-4">digital currency exchange</p>
-                <button type="button" className="text-sm bg-background-secondary px-4 py-2 rounded-lg text-text-secondary hover:text-white transition-colors">
-                  application submission
-                </button>
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Announcement List */}
+          <div className="bg-background-secondary rounded-xl p-6 space-y-4">
+            {announcements.map((item, idx) => (
+              <div key={item.title + String(idx)} className="py-3 border-b border-border-dark last:border-0">
+                <h4 className="text-white hover:text-blue-400 transition-colors cursor-pointer line-clamp-1">
+                  {item.title}
+                </h4>
+                <p className="text-sm text-text-muted mt-1">{item.date}</p>
               </div>
-              <div className="bg-gradient-to-br from-background-card to-background-secondary rounded-xl p-6 border border-border-dark relative overflow-hidden">
-                <h4 className="text-accent-gold font-medium mb-1">The Invitation</h4>
-                <h3 className="text-white text-xl font-bold">Leaderboard</h3>
-                <p className="text-text-secondary text-sm mt-2">Share the $1,000 USDT Reward!</p>
-              </div>
-            </div>
+            ))}
+            <Link href="#" className="text-accent-gold text-sm  flex items-center gap-1 pt-2">
+              View more
+              <ChevronRight className="w-4 h-4" />
+            </Link>
           </div>
+
+          {/* Promo Carousel */}
+           <div className="carousel-wrapper">
+      {/* Pagination above the carousel */}
+      <div className="custom-pagination"></div>
+
+      <Swiper
+        modules={[Pagination]}
+        slidesPerView={2}
+        spaceBetween={8}
+        pagination={{
+          el: ".custom-pagination",
+          clickable: true,
+          renderBullet: (index, className) => {
+            return `
+              <span class="${className} custom-line">
+                <span class="line-fill"></span>
+              </span>
+            `;
+          },
+        }}
+        className="custom-swiper"
+      >
+        {images.map((img, i) => (
+          <SwiperSlide key={i}>
+            <div
+              className="slide-image"
+              style={{ backgroundImage: `url(${img})` }}
+            />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+
+      <style jsx global>{`
+        .carousel-wrapper {
+          position: relative;
+          width: 642px;
+          padding-top: 40px; /* spacing above the carousel for pagination */
+        }
+
+        .custom-swiper {
+          width: 642px;
+          height: 153px;
+        }
+
+        .slide-image {
+          height: 153px;
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+          border-radius: 10px;
+          border: 1px solid #e8e8e8;
+          background-color: #f2f2f2;
+        }
+
+        .custom-pagination {
+          position: absolute;
+          top: -24px; /* adjust this to move it nicely above */
+          left: 0;
+          display: flex;
+          gap: 18px;
+          z-index: 20;
+        }
+
+        .custom-line {
+          position: relative;
+          width: 104px;
+          height: 2px;
+          background: #666;
+          overflow: hidden;
+          cursor: pointer;
+        }
+
+        .line-fill {
+          position: absolute;
+          left: 0;
+          top: 0;
+          height: 100%;
+          width: 0%;
+          background: gold;
+          transition: width 0.6s ease;
+        }
+
+        .swiper-pagination-bullet-active .line-fill {
+          width: 100%;
+        }
+      `}</style>
+    </div>
         </div>
-      </section>
+      </div>
+    </section>
 
       {/* Trade Anytime Section */}
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Phone Mockup */}
-            <div className="relative">
-              <div className="w-64 mx-auto bg-background-card rounded-3xl p-4 border border-border-dark">
-                <div className="bg-background-secondary rounded-2xl p-4 aspect-[9/16] flex flex-col items-center justify-center">
-                  <p className="text-text-secondary text-sm">Welcome to join</p>
-                  <p className="text-white font-bold text-lg">Fynor</p>
-                  <div className="flex gap-4 mt-6">
-                    <button type="button" className="text-sm text-text-secondary hover:text-white">Log in</button>
-                    <button type="button" className="btn-gold text-sm py-1 px-4">Sign up</button>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <div className="min-h-screen bg-black flex items-center justify-center">
+  <img
+    src="/phone.png"
+    alt="Phone"
+    className="w-72 sm:w-80 md:w-96 object-contain"
+  />
+</div>
 
             {/* Text Content */}
-            <div>
+            <div className="-mt-30">
               <h2 className="text-3xl lg:text-4xl font-bold text-gold-gradient mb-4">
                 Trade anytime, anywhere!
               </h2>
               <p className="text-text-secondary mb-8 text-gray-400">
                 Download the app, and all transactions are at your fingertips
               </p>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-28">
                 <button type="button" className="flex items-center gap-2 hover:bg-background-card px-4 py-3 rounded-lg transition-colors">
                   <img src="https://ext.same-assets.com/3195249120/1117821918.png" alt="Android" className="w-6 h-6" />
                   <span className="text-white">Android APK</span>
                 </button>
-                <div className="w-24 h-24 bg-white rounded-lg p-2">
-                  <div className="w-full h-full bg-[url('data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2010%2010%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%223%22%20height%3D%223%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E')]" />
-                </div>
+
+                <div className="w-45 h-45 bg-white rounded-lg p-2">
+  <img
+    src="/qr.png"
+    alt="QR Code"
+    className="w-full h-full object-contain"
+  />
+</div>
               </div>
             </div>
           </div>
@@ -349,15 +456,16 @@ export default function Home() {
       <section className="py-16">
   <div className="max-w-7xl mx-auto px-4 lg:px-8">
     {/* Header */}
-    <div className="flex items-center mb-12">
-      <div className="w-2/3 text-left">
-        <h2 className="text-3xl lg:text-4xl font-bold text-gold-gradient mb-2">
+    <div className="text-center">
+        <h2 className="text-3xl lg:text-5xl font-bold text-gold-gradient mb-2">
           Product description
         </h2>
-        <p className="text-text-secondary text-lg">
+        <p className="text-text-secondary text-lg text-gray-400">
           Start your cryptocurrency journey with FYNOR
         </p>
       </div>
+    <div className="flex items-center mb-12">
+      
       <div className="w-1/3 flex justify-end">
         {/* Optional large icon on the side */}
         {/* <FeatureIcon type="main" className="w-32 h-32 object-contain" /> */}
