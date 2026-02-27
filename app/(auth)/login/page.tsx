@@ -144,75 +144,103 @@ export default function LoginPage() {
             </div>
 
             {/* QR Code Section */}
-            <div className="hidden lg:flex flex-col items-center justify-center">
-              {/* Phone Mockup */}
-              <div className="relative">
-                <div className="w-48 bg-background-card rounded-3xl p-3 border border-border-dark transform rotate-6 absolute -right-20 top-0">
-                  <div className="bg-background-secondary rounded-2xl aspect-[9/16]" />
-                </div>
+            <div className="hidden lg:flex flex-col items-center justify-center gap-4">
+  {/* Phone mockup */}
+  <div className="relative w-52 h-96 bg-[#0d0d0d] rounded-[3rem] border-[3px] border-[#2a2a2a] shadow-[0_0_60px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col">
+    
+    {/* Notch */}
+    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-[#0d0d0d] rounded-b-2xl z-20 flex items-center justify-center gap-1.5">
+      <div className="w-1.5 h-1.5 rounded-full bg-[#1a1a1a]" />
+      <div className="w-10 h-1.5 rounded-full bg-[#1a1a1a]" />
+    </div>
 
-                {/* QR Code */}
-                <div className="relative z-10 bg-white rounded-xl p-4">
-                  <div className="w-32 h-32">
-                    <svg viewBox="0 0 100 100" className="w-full h-full">
-                      {/* QR Code Pattern */}
-                      <rect x="0" y="0" width="30" height="30" fill="black" />
-                      <rect x="5" y="5" width="20" height="20" fill="white" />
-                      <rect x="10" y="10" width="10" height="10" fill="black" />
+    {/* Screen */}
+    <div className="flex-1 bg-[#0f0f10] flex flex-col overflow-hidden">
+      
+      {/* Status bar */}
+      <div className="flex justify-between items-center px-5 pt-8 pb-2">
+        <span className="text-white text-[9px] font-medium">9:41</span>
+        <div className="flex items-center gap-1">
+          <div className="flex gap-[2px] items-end">
+            <div className="w-[3px] h-[4px] bg-white rounded-sm" />
+            <div className="w-[3px] h-[6px] bg-white rounded-sm" />
+            <div className="w-[3px] h-[8px] bg-white rounded-sm" />
+            <div className="w-[3px] h-[10px] bg-white/40 rounded-sm" />
+          </div>
+          <div className="w-5 h-2.5 border border-white/60 rounded-sm relative">
+            <div className="absolute left-0.5 top-0.5 bottom-0.5 w-3 bg-white rounded-sm" />
+            <div className="absolute -right-[3px] top-1/2 -translate-y-1/2 w-[3px] h-1.5 bg-white/60 rounded-r-sm" />
+          </div>
+        </div>
+      </div>
 
-                      <rect x="70" y="0" width="30" height="30" fill="black" />
-                      <rect x="75" y="5" width="20" height="20" fill="white" />
-                      <rect x="80" y="10" width="10" height="10" fill="black" />
+      {/* App Header */}
+      <div className="flex items-center justify-between px-4 py-2">
+        <div className="flex items-center gap-2">
+          {/* FYNOR logo placeholder */}
+          <div className="w-6 h-6 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-md flex items-center justify-center">
+            <span className="text-black font-black text-[7px]">FY</span>
+          </div>
+          <span className="text-white font-semibold text-[10px]">FYNOR</span>
+        </div>
+        <div className="w-5 h-5 rounded-full bg-[#1e1e1e] flex items-center justify-center">
+          <div className="w-2 h-2 rounded-full border border-gray-500" />
+        </div>
+      </div>
 
-                      <rect x="0" y="70" width="30" height="30" fill="black" />
-                      <rect x="5" y="75" width="20" height="20" fill="white" />
-                      <rect x="10" y="80" width="10" height="10" fill="black" />
+      {/* QR Section - main content */}
+      <div className="flex-1 flex flex-col items-center justify-center px-4 gap-3">
+        
+        {/* Title */}
+        <p className="text-yellow-400 font-bold text-[11px] tracking-wide uppercase">Scan to Login</p>
 
-                      {/* Random pattern */}
-                      <rect x="35" y="5" width="5" height="5" fill="black" />
-                      <rect x="45" y="5" width="5" height="5" fill="black" />
-                      <rect x="55" y="5" width="5" height="5" fill="black" />
-                      <rect x="35" y="15" width="5" height="5" fill="black" />
-                      <rect x="50" y="15" width="5" height="5" fill="black" />
-                      <rect x="35" y="25" width="5" height="5" fill="black" />
-                      <rect x="45" y="25" width="5" height="5" fill="black" />
-                      <rect x="60" y="25" width="5" height="5" fill="black" />
+        {/* QR Card */}
+        <div className="bg-white rounded-2xl p-3 shadow-lg shadow-yellow-500/20 relative">
+          {/* Corner accents */}
+          <div className="absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 border-yellow-500 rounded-tl-sm" />
+          <div className="absolute top-1.5 right-1.5 w-3 h-3 border-t-2 border-r-2 border-yellow-500 rounded-tr-sm" />
+          <div className="absolute bottom-1.5 left-1.5 w-3 h-3 border-b-2 border-l-2 border-yellow-500 rounded-bl-sm" />
+          <div className="absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 border-yellow-500 rounded-br-sm" />
+          
+          <img src="/qr.png" alt="QR Code" className="w-24 h-24 object-contain" />
+        </div>
 
-                      <rect x="5" y="35" width="5" height="5" fill="black" />
-                      <rect x="15" y="35" width="5" height="5" fill="black" />
-                      <rect x="25" y="35" width="5" height="5" fill="black" />
-                      <rect x="5" y="45" width="5" height="5" fill="black" />
-                      <rect x="20" y="45" width="5" height="5" fill="black" />
-                      <rect x="5" y="55" width="5" height="5" fill="black" />
-                      <rect x="15" y="55" width="5" height="5" fill="black" />
+        {/* Pulse ring */}
+        <div className="relative flex items-center justify-center">
+          <div className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse" />
+          <div className="absolute w-4 h-4 rounded-full border border-yellow-400/40 animate-ping" />
+        </div>
 
-                      <rect x="35" y="35" width="30" height="30" fill="black" />
-                      <rect x="40" y="40" width="20" height="20" fill="white" />
-                      <rect x="45" y="45" width="10" height="10" fill="black" />
+        <p className="text-gray-500 text-[9px] text-center leading-relaxed">
+          Open FYNOR app and<br />scan this code to log in
+        </p>
+      </div>
 
-                      <rect x="75" y="35" width="5" height="5" fill="black" />
-                      <rect x="85" y="35" width="5" height="5" fill="black" />
-                      <rect x="70" y="45" width="5" height="5" fill="black" />
-                      <rect x="85" y="45" width="5" height="5" fill="black" />
-                      <rect x="75" y="55" width="5" height="5" fill="black" />
+      {/* Bottom nav bar */}
+      <div className="flex justify-around items-center px-4 py-3 border-t border-[#1e1e1e]">
+        {[
+          <path key="home" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />,
+          <path key="chart" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />,
+          <path key="wallet" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />,
+          <path key="user" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />,
+        ].map((icon, i) => (
+          <div key={i} className={`p-1.5 rounded-lg ${i === 2 ? "bg-yellow-500/10" : ""}`}>
+            <svg className={`w-3.5 h-3.5 ${i === 2 ? "text-yellow-400" : "text-gray-600"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {icon}
+            </svg>
+          </div>
+        ))}
+      </div>
+    </div>
 
-                      <rect x="35" y="75" width="5" height="5" fill="black" />
-                      <rect x="45" y="70" width="5" height="5" fill="black" />
-                      <rect x="55" y="75" width="5" height="5" fill="black" />
-                      <rect x="40" y="85" width="5" height="5" fill="black" />
-                      <rect x="50" y="85" width="5" height="5" fill="black" />
+    {/* Home indicator */}
+    <div className="bg-[#0d0d0d] flex justify-center py-2">
+      <div className="w-20 h-1 bg-[#333] rounded-full" />
+    </div>
+  </div>
 
-                      <rect x="70" y="70" width="10" height="10" fill="black" />
-                      <rect x="85" y="70" width="10" height="10" fill="black" />
-                      <rect x="70" y="85" width="10" height="10" fill="black" />
-                      <rect x="85" y="85" width="5" height="5" fill="black" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-text-secondary text-sm mt-8">Log in with QR code</p>
-            </div>
+  <p className="text-text-secondary text-xs tracking-wide">Log in with QR code</p>
+</div>
           </div>
         </div>
       </main>
