@@ -71,38 +71,18 @@ export default function RegisterPage() {
 
           {/* 3D Box Illustration */}
           <div className="mt-12 relative">
-            <div className="w-64 h-48 relative">
-              {/* Safe/Box SVG */}
-              <svg viewBox="0 0 200 150" className="w-full h-full" fill="none">
-                {/* Box body */}
-                <rect x="30" y="40" width="140" height="100" rx="10" fill="#1a3a5c" stroke="#3d6a8e" strokeWidth="3" />
-
-                {/* Striped warning tape */}
-                <rect x="30" y="120" width="140" height="20" fill="url(#stripe)" />
-
-                {/* Inner panel */}
-                <rect x="45" y="55" width="110" height="50" rx="5" fill="#0d2a42" stroke="#3d6a8e" strokeWidth="2" />
-
-                {/* Coin symbol */}
-                <circle cx="100" cy="35" r="20" fill="#9333ea" />
-                <text x="100" y="42" textAnchor="middle" fill="white" fontSize="24" fontWeight="bold">T</text>
-
-                {/* Green dots */}
-                <circle cx="25" cy="90" r="8" fill="#22c55e" />
-                <circle cx="175" cy="110" r="6" fill="#22c55e" />
-
-                <defs>
-                  <pattern id="stripe" patternUnits="userSpaceOnUse" width="20" height="20" patternTransform="rotate(45)">
-                    <rect width="10" height="20" fill="#ffd700" />
-                    <rect x="10" width="10" height="20" fill="#1a1a1a" />
-                  </pattern>
-                </defs>
-              </svg>
-            </div>
+            <div className="w-full max-w-md mx-auto relative">
+  {/* Safe/Box SVG */}
+  <img
+    src="https://www.fynor.com/img/register-img.070fcdc0.svg"
+    alt="Safe Box"
+    className="w-full h-auto object-contain"
+  />
+</div>
           </div>
 
           {/* Blue Wave */}
-          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-r from-blue-600 to-blue-400 opacity-60" />
+         
         </div>
 
         {/* Right Side - Form */}
