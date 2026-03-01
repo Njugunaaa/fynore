@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, Sun, Download } from "lucide-react";
+import { ModeToggle } from "@/components/mode-toggle"
 
 export default function Header() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -35,7 +36,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-background-secondary border-b border-border-dark">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
+      <div className="max-w-7xl px-1 px-4 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
@@ -98,13 +99,8 @@ export default function Header() {
             <Link href="/register" className="btn-gold text-sm py-2 px-6">
               Sign Up
             </Link>
-            <button type="button" className="hidden md:flex items-center gap-2 text-sm text-text-secondary hover:text-white transition-colors">
-              <Download className="w-4 h-4" />
-              Download
-            </button>
-            <button type="button" className="p-2 text-text-secondary hover:text-white transition-colors">
-              <Sun className="w-5 h-5" />
-            </button>
+          
+            <ModeToggle />
             <button type="button" className="text-sm text-text-secondary hover:text-white transition-colors">
               English
             </button>

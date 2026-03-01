@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+import { ModeToggle } from "@/components/mode-toggle"
 
 // Add this after your imports
 function useCountUp(target: number, duration = 2000) {
@@ -167,25 +168,21 @@ export default function Home() {
       {/* <Header /> */}
 
       {/* Hero Section */}
-      <section className="py-16 lg:py-24">
+      <section className="py-14 lg:py-8">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             {/* Left - Hero Text */}
             <div className="space-y-8">
               <div>
-                <h1 className="text-4xl lg:text-5xl font-bold mb-2">
-                  <span className="text-gold-gradient ">The Most</span>
+                <h1 className="text-4xl lg:text-4xl font-bold mb-2 nowrap">
+                  <span className="text-gold-gradient ">The Most Trustworthy</span>
                 </h1>
-                <h1 className="text-4xl lg:text-5xl font-bold mb-4">
-                  <span className="text-gold-gradient ">Trustworthy</span>
-                </h1>
-                <h2 className="text-3xl lg:text-4xl font-bold text-white">
-                  Blockchain digital
+              
+                <h2 className="text-4xl lg:text-4xl font-bold text-white py-4">
+                  Blockchain digital asset
                 </h2>
-                <h2 className="text-3xl lg:text-4xl font-bold text-white">
-                  asset
-                </h2>
-                <h2 className="text-3xl lg:text-4xl font-bold text-white">
+                
+                <h2 className="text-4xl lg:text-4xl font-bold text-white">
                   FYNOR
                 </h2>
               </div>
